@@ -24,6 +24,7 @@ export function LessonPlansPage({ lessonPlans }: LessonPlansPageProps) {
   if (!activePlan) return null;
 
   const score = activePlan.questions.filter((question, index) => answers[`${activePlan.id}-${index}`] === question.answer).length;
+  const isComplete = activePlan.questions.every((_, index) => answers[`${activePlan.id}-${index}`]);
 
   function choosePlan(planId: string) {
     setActivePlanId(planId);
@@ -45,7 +46,7 @@ export function LessonPlansPage({ lessonPlans }: LessonPlansPageProps) {
           <div>
             <p className="hero-kicker"><span /> Learn by doing</p>
             <h1>Lesson <em>plans</em><br />made for you.</h1>
-            <p className="lesson-plans-lead">Three friendly routes to practice English, built for primary students in public schools who may not have access to private tutoring, so they can learn at their own pace.</p>
+            <p className="lesson-plans-lead">Friendly routes to practice English, built for primary students in public schools who may not have access to private tutoring, so they can learn at their own pace.</p>
           </div>
           <div className="lesson-plans-hero-note">
             <Image className="fundes-logo" src={fundesLogo} alt="Logo de FUNDES" width={58} height={58} unoptimized />
@@ -68,6 +69,8 @@ export function LessonPlansPage({ lessonPlans }: LessonPlansPageProps) {
                 key={plan.id}
                 type="button"
                 role="tab"
+                id={`topic-${plan.id}`}
+                aria-controls={`panel-${plan.id}`}
                 aria-selected={plan.id === activePlan.id}
                 onClick={() => choosePlan(plan.id)}
               >
@@ -78,7 +81,12 @@ export function LessonPlansPage({ lessonPlans }: LessonPlansPageProps) {
             ))}
           </div>
 
-          <article className={`lesson-plan lesson-plan--${activePlan.color}`}>
+          <article
+            className={`lesson-plan lesson-plan--${activePlan.color}`}
+            id={`panel-${activePlan.id}`}
+            role="tabpanel"
+            aria-labelledby={`topic-${activePlan.id}`}
+          >
             <div className="lesson-plan-intro">
               <Image className="lesson-plan-image" src={activePlan.image} alt={activePlan.imageAlt} width={150} height={110} unoptimized />
               <div>
@@ -119,18 +127,20 @@ export function LessonPlansPage({ lessonPlans }: LessonPlansPageProps) {
               </section>
             </div>
 
-            <section className="lesson-podcast" aria-labelledby="podcast-title">
-              <p className="lesson-block-label">04 / Listen and practice</p>
-              <h4 id="podcast-title">{activePlan.podcast.title}</h4>
-              <p>Listen to this short episode to practice your listening skills for this topic.</p>
-              <audio className="lesson-podcast-player" controls preload="none" src={activePlan.podcast.audioUrl}>
-                Your browser does not support the audio element.
-              </audio>
-            </section>
+            {activePlan.podcast && (
+              <section className="lesson-podcast" aria-labelledby="podcast-title">
+                <p className="lesson-block-label">04 / Listen and practice</p>
+                <h4 id="podcast-title">{activePlan.podcast.title}</h4>
+                <p>Listen to this short episode to practice your listening skills for this topic.</p>
+                <audio className="lesson-podcast-player" controls preload="none" src={activePlan.podcast.audioUrl}>
+                  Your browser does not support the audio element.
+                </audio>
+              </section>
+            )}
 
             <section className="lesson-quiz" aria-labelledby="quiz-title">
               <div className="quiz-heading">
-                <p className="lesson-block-label">05 / Check your learning</p>
+                <p className="lesson-block-label">{activePlan.podcast ? "05" : "04"} / Check your learning</p>
                 <h4 id="quiz-title">Mini practice</h4>
                 <p>Choose one answer for each question, just like a school exam.</p>
               </div>
@@ -142,13 +152,22 @@ export function LessonPlansPage({ lessonPlans }: LessonPlansPageProps) {
                       <legend><span>{questionIndex + 1}</span>{question.prompt}</legend>
                       <div className="quiz-options">
                         {question.options.map((option) => (
-                          <label className={isSubmitted && option === question.answer ? "is-correct" : ""} key={option}>
+                          <label
+                            className={[
+                              isSubmitted && option === question.answer ? "is-correct" : "",
+                              isSubmitted && option === answers[questionId] && option !== question.answer ? "is-incorrect" : "",
+                            ].filter(Boolean).join(" ")}
+                            key={option}
+                          >
                             <input
                               type="radio"
                               name={questionId}
                               value={option}
                               checked={answers[questionId] === option}
-                              onChange={() => setAnswers((current) => ({ ...current, [questionId]: option }))}
+                              onChange={() => {
+                                setAnswers((current) => ({ ...current, [questionId]: option }));
+                                setIsSubmitted(false);
+                              }}
                             />
                             <span>{option}</span>
                           </label>
@@ -159,14 +178,15 @@ export function LessonPlansPage({ lessonPlans }: LessonPlansPageProps) {
                 })}
               </div>
               <div className="quiz-result-row">
-                <button className="primary-button quiz-submit" type="button" onClick={() => setIsSubmitted(true)}>Check answers <span aria-hidden="true">→</span></button>
-                {isSubmitted && <p className="quiz-result" role="status">You got <strong>{score}/{activePlan.questions.length}</strong>. Keep practicing!</p>}
+                <button className="primary-button quiz-submit" type="button" disabled={!isComplete} onClick={() => setIsSubmitted(true)}>Check answers <span aria-hidden="true">→</span></button>
+                {isSubmitted && <p className="quiz-result" role="status">You got <strong>{score}/{activePlan.questions.length}</strong>. {score === activePlan.questions.length ? "Excellent work!" : "Keep practicing!"}</p>}
+                {!isComplete && <p className="quiz-hint">Answer every question to check your score.</p>}
               </div>
             </section>
 
             <section className="lesson-reflection">
               <span className="reflection-mark" aria-hidden="true">?</span>
-              <div><p className="lesson-block-label">06 / Think about it</p><h4>My reflection</h4><p>{activePlan.reflection}</p></div>
+              <div><p className="lesson-block-label">{activePlan.podcast ? "06" : "05"} / Think about it</p><h4>My reflection</h4><p>{activePlan.reflection}</p></div>
             </section>
           </article>
         </section>

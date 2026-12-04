@@ -20,7 +20,7 @@ export type LessonPlan = {
   title: string;
   subtitle: string;
   level: "A1" | "A2";
-  color: "green" | "orange" | "cyan";
+  color: "green" | "orange" | "cyan" | "coral" | "forest";
   icon: string;
   emoji: string;
   image: string;
@@ -31,7 +31,7 @@ export type LessonPlan = {
   resources: LessonResource[];
   questions: LessonQuestion[];
   reflection: string;
-  podcast: LessonPodcast;
+  podcast?: LessonPodcast;
 };
 
 export interface LessonPlanRepository {

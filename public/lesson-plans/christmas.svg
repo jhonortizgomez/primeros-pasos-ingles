@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">Christmas tree and gifts</title>
+  <desc id="desc">A decorated Christmas tree with lights, a star and wrapped gifts</desc>
+  <rect width="600" height="400" rx="32" fill="#eaf7ee"/>
+  <circle cx="92" cy="78" r="48" fill="#fff" opacity=".75"/>
+  <circle cx="500" cy="92" r="78" fill="#d7efdf"/>
+  <path d="M0 320c115-26 212-12 320 5 100 16 188 3 280-22v97H0z" fill="#fff"/>
+  <path d="m300 42-17 27-32 4 23 22-6 32 32-15 29 15-5-32 23-22-32-4z" fill="#ffcb63"/>
+  <path d="M300 113 209 227h51l-93 83h266l-93-83h51z" fill="#2f8c5b"/>
+  <path d="M300 142 234 227h33l-63 69h192l-63-69h33z" fill="#3da86a"/>
+  <path d="M284 300h32v48h-32z" fill="#8a5738"/>
+  <path d="M212 231c36 17 130 28 176 0M253 151c31 13 67 16 94 3" fill="none" stroke="#ffcf67" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 24"/>
+  <g fill="#f06f68">
+    <circle cx="273" cy="183" r="9"/><circle cx="332" cy="210" r="9"/><circle cx="225" cy="270" r="9"/>
+  </g>
+  <g transform="translate(95 286)">
+    <rect width="112" height="82" rx="7" fill="#ef7770"/>
+    <path d="M45 0v82M0 29h112" stroke="#ffe19a" stroke-width="13"/>
+    <path d="M46 29C16 18 20-13 43 7c8-30 43-21 23 9z" fill="none" stroke="#ffe19a" stroke-width="9"/>
+  </g>
+  <g transform="translate(388 304)">
+    <rect width="104" height="64" rx="7" fill="#70c8cb"/>
+    <path d="M43 0v64M0 23h104" stroke="#fff" stroke-width="11"/>
+  </g>
+  <g fill="#9dc9a8">
+    <path d="m60 180 6 14 15 6-15 6-6 14-6-14-15-6 15-6z"/>
+    <path d="m520 214 5 11 12 5-12 5-5 12-5-12-12-5 12-5z"/>
+  </g>
+</svg>
