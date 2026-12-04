@@ -119,6 +119,7 @@ const lessonPlans: LessonPlan[] = [
       { prompt: "What do we call food from the fields collected at the end of a season?", options: ["Family", "Harvest", "Pie", "Present"], answer: "Harvest" },
     ],
     reflection: "Who or what are you thankful for? Say one sentence beginning with “I am thankful for...” You may talk about a person, a place or an everyday experience.",
+    podcast: { title: "Thanksgiving podcast", audioUrl: "/podcasts/accion-de-gracias.opus" },
   },
   {
     id: "christmas",
@@ -148,6 +149,7 @@ const lessonPlans: LessonPlan[] = [
       { prompt: "What do we put on top of some Christmas trees?", options: ["A star", "A turkey", "A pie", "A family"], answer: "A star" },
     ],
     reflection: "Choose a festive symbol from the lesson. Can you name it, say what it looks like and describe one detail in English? You can also choose a symbol from a celebration important to you.",
+    podcast: { title: "Christmas podcast", audioUrl: "/podcasts/navidad.opus" },
   },
 ];
 
